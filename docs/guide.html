@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Easy Factions - Unofficial Port — Features</title>
+<style>
+  :root{
+    --ink:#1f2d3a; --head:#22303c; --muted:#5a6b78; --faint:#6b7a86;
+    --rule:#e6ebee; --card:#c9d4dd; --steel:#3f5b6b; --zebra:#f6f8f9;
+    --box:#f5f7f9; --boxbd:#e0e6ea; --callbg:#eef3f6; --callbar:#3a6b8c;
+    --badge:#2f7d4f;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-print-color-adjust:exact; print-color-adjust:exact;}
+  body{
+    font-family:"Segoe UI",Helvetica,Arial,sans-serif;
+    color:var(--ink); background:#fff; line-height:1.55;
+    max-width:820px; margin:0 auto; padding:34px 30px 60px;
+    font-size:15px;
+  }
+  .card{
+    border:1px solid var(--card); border-radius:10px;
+    padding:30px 28px; text-align:center; margin-bottom:26px;
+  }
+  .card h1{
+    margin:0; font-size:40px; font-weight:800; color:var(--head);
+    letter-spacing:.3px; line-height:1.1;
+  }
+  .card .subtitle{ font-style:italic; color:var(--muted); font-size:17px; margin:10px 0 0; }
+  .card .meta{ font-size:13.5px; color:var(--faint); margin:14px 0 0; }
+  .card .meta b{ color:var(--head); }
+  .badge{
+    display:inline-block; margin-top:14px; background:var(--badge); color:#fff;
+    font-size:11.5px; font-weight:700; letter-spacing:1.2px; text-transform:uppercase;
+    padding:6px 15px; border-radius:20px;
+  }
+  h2{
+    font-size:22px; color:var(--head); border-bottom:2px solid var(--head);
+    padding-bottom:6px; margin:36px 0 14px;
+  }
+  h3{ font-size:16px; color:var(--head); margin:24px 0 6px; }
+  p{ margin:10px 0; }
+  .callout{
+    background:var(--callbg); border-left:4px solid var(--callbar);
+    padding:13px 18px; border-radius:4px; margin:18px 0;
+  }
+  .recipe{
+    display:inline-block; font-family:"Consolas","Courier New",monospace;
+    background:var(--box); border:1px solid var(--boxbd); border-radius:5px;
+    padding:12px 18px; line-height:1.65; letter-spacing:5px; font-size:15px;
+    white-space:pre;
+  }
+  .legend{ font-size:13px; color:var(--faint); margin:4px 0 0; }
+  table{ width:100%; border-collapse:collapse; font-size:14px; margin:10px 0 20px; }
+  thead th{
+    background:var(--steel); color:#fff; text-align:left; padding:8px 12px;
+    font-weight:600; font-size:13.5px;
+  }
+  tbody td{ padding:8px 12px; border-bottom:1px solid var(--rule); vertical-align:top; }
+  tbody tr:nth-child(even){ background:var(--zebra); }
+  td .def{ color:var(--faint); }
+  code{
+    background:#eef1f3; padding:1px 5px; border-radius:3px;
+    font-family:"Consolas","Courier New",monospace; font-size:90%;
+  }
+  ul{ margin:10px 0; padding-left:22px; }
+  li{ margin:5px 0; }
+  .footer{
+    text-align:center; color:#9aa7b0; font-size:12px;
+    margin-top:44px; border-top:1px solid var(--rule); padding-top:16px;
+  }
+  @page{ margin:14mm; }
+</style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>Easy Factions - Unofficial Port</h1>
+    <p class="subtitle">Factions, alliances, territory claiming, and King-of-the-Hill objectives, with a Warborn paid-chunk add-on</p>
+    <p class="meta">NeoForge 1.21.1 &nbsp;|&nbsp; modid <b>easy_factions</b> + <b>efwarborn</b> &nbsp;|&nbsp; add-on v1.0.3 &nbsp;|&nbsp; by Barunn (NewtL) &nbsp;|&nbsp; SDM Economy &amp; JourneyMap optional</p>
+    <span class="badge">Live on CurseForge</span>
+  </div>
+
+  <p>Easy Factions is a server-side factions mod: players create factions, invite members, forge alliances, claim territory with a point-based economy, and fight over King-of-the-Hill objectives. This repository holds the <b>Warborn Realm add-ons</b> (<code>efwarborn</code>) that ride on top of the Easy Factions NeoForge 1.21.1 port. The add-on contributes one thing the port cannot do through config alone: <code>/factionbuy</code>, which lets a faction that has hit its claim cap purchase the chunk it is standing in with in-game money through SDM Economy. Everything else the Warborn server wants (member-scaled caps, personal chunks, build-only protection) is stock port configuration.</p>
+
+  <p>At release the add-on is bundled <b>into</b> the Easy Factions port jar, so the shipped file is a single jar that lists two mods. The add-on injects no code into the port's classes; it registers its own command and reads the port's public state.</p>
+
+  <div class="callout"><b>An overflow valve, not a shortcut.</b> With <code>requireAtCap = true</code> (the default) <code>/factionbuy</code> refuses to run until the faction has spent its normal, point-based claims; only then does it charge money for the chunk you are standing in. If the claim fails after you are charged, the money is refunded.</div>
+
+  <h2>Credits &amp; Upstream</h2>
+  <p>This is an <b>unofficial port and add-on</b> and is not affiliated with or endorsed by the original author.</p>
+  <ul>
+    <li><b>Original mod:</b> Easy Factions by <b>Jonathan Michael Preiss</b> (jpreiss; GitHub kard3n/easy_factions), licensed <b>MPL-2.0</b>.</li>
+    <li><b>NeoForge 1.21.1 port:</b> carries the faction, alliance, and territory-claim systems to NeoForge 1.21.1 and reimplements Objective Control (King-of-the-Hill).</li>
+    <li><b>Warborn Add-ons (this repository):</b> <code>/factionbuy</code> paid overflow claims, by <b>Barunn</b> for the Warborn Realm suite, developed by <b>NewtL</b>.</li>
+    <li>No server administrator is the author of the Easy Factions code. The original mod is by Jonathan Michael Preiss (MPL-2.0), ported to NeoForge with permission; this repository keeps the upstream <b>MPL-2.0</b> license.</li>
+  </ul>
+
+  <h2>Supported Versions</h2>
+  <table>
+    <thead><tr><th>Component</th><th>Loader</th><th>Minecraft</th><th>Version</th></tr></thead>
+    <tbody>
+      <tr><td>Warborn Add-ons (<code>efwarborn</code>)</td><td>NeoForge</td><td>1.21.1</td><td>1.0.3</td></tr>
+      <tr><td>Easy Factions port (<code>easy_factions</code>, host jar)</td><td>NeoForge</td><td>1.21.1</td><td>1.0.x</td></tr>
+    </tbody>
+  </table>
+  <p class="legend">Toolchain: NeoForge 21.1.233, Java 21.</p>
+
+  <h2>Controls</h2>
+  <p>Easy Factions is driven mostly by an in-game GUI rather than by typing commands.</p>
+  <table>
+    <thead><tr><th>Action</th><th>How</th></tr></thead>
+    <tbody>
+      <tr><td>Open Faction Menu</td><td>Keybind <code>key.easy_factions.open_gui</code>, assignable under Options › Controls › Easy Factions</td></tr>
+    </tbody>
+  </table>
+  <p>The menu has Main, Faction, and Alliance tabs for creating and managing your faction, setting color and abbreviation, inviting or kicking members, managing officers, toggling friendly fire, and setting relationships with other factions and alliances.</p>
+
+  <h2>Commands</h2>
+  <h3>Warborn add-on (this repository)</h3>
+  <table>
+    <thead><tr><th>Command</th><th>Who</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td><code>/factionbuy</code></td><td>Faction owner or officer</td><td>Buys the chunk you are standing in for in-game money once your faction is at its claim cap.</td></tr>
+    </tbody>
+  </table>
+  <p><code>/factionbuy</code> requires that you are the owner or an officer; that (when <code>requireAtCap</code> is true) your faction is at its cap; that the chunk is unclaimed; that an economy mod is installed; and that you can afford <code>chunkPrice</code>. The price is withdrawn, the chunk is claimed, and you are told the new faction chunk count. A claim failure after charging is refunded.</p>
+
+  <h3>Easy Factions port (upstream)</h3>
+  <ul>
+    <li><b>Factions:</b> create a faction, invite / join / leave / kick, add or remove officers, set color and abbreviation, toggle friendly fire, and set relationships with other factions.</li>
+    <li><b>Claims:</b> claim and unclaim chunks (faction, personal "core", and admin claims), and a "where am I" lookup for the current chunk. Claiming spends the faction's accumulated points.</li>
+    <li><b>Alliances:</b> create an alliance, invite factions, join or leave, set an alliance abbreviation, and set alliance relationships.</li>
+    <li><b>Objectives:</b> create or remove an objective, set its core and kill-zone corner positions, add and reset item rewards, list rewards and points, and view faction and alliance leaderboards.</li>
+  </ul>
+
+  <h2>Mechanics</h2>
+
+  <h3>Factions, ranks, and alliances</h3>
+  <p>Players create named factions with a color and an optional abbreviation. Ranks are owner, officer, and member. Factions set relationships (ally, enemy, neutral) with others and can group into <b>alliances</b>, which have their own membership, abbreviation, and relationships. Friendly fire between members can be toggled, or forced on server-wide.</p>
+
+  <h3>Territory claiming and points</h3>
+  <p>Claiming is point-based. Factions accumulate claim points over time (every <code>pointGenerationInterval</code> seconds a point is granted per online member, scaled by <code>pointGenerationAmount</code>), and also from kills (<code>pointsPerKill</code>) and from taking a chunk off another faction (<code>pointsPerStolenChunk</code>). Each chunk costs <code>chunkCost</code> points. A faction's maximum claim count is:</p>
+  <div class="recipe">factionBaseClaimLimit + factionAdditionalClaimLimitPerMember × members</div>
+  <p>Beyond faction claims there are <b>core (personal) claims</b>, up to <code>coreChunkAmount</code> per player, and <b>admin claims</b> for server land. Each claim type carries a restriction list that limits what non-members may do inside it. Unclaiming can refund points when <code>refundCostUnclaim</code> is set, and claims can be limited to specific dimensions. When the cap is reached, the Warborn <code>/factionbuy</code> add-on provides a paid overflow path.</p>
+
+  <h3>Objective Control (King-of-the-Hill)</h3>
+  <p>An objective defines a <b>core area</b> and a <b>kill zone</b>. Factions holding the core are awarded points every <code>controlPointInterval</code> seconds; each point expires after <code>controlPointLifetime</code> seconds, so a score decays unless the objective is held. Dying in the kill zone costs a faction <code>lossPercentage</code> of its points (capped at <code>maxPointLoss</code> per death), and <code>conversionPercentage</code> of the loss transfers to the killer's faction. Rewards generate on a <code>rewardsCheckInterval</code>; operators configure item rewards with individual drop chances, and factions and alliances appear on leaderboards.</p>
+
+  <h3>Paid overflow chunks (Warborn add-on)</h3>
+  <p><code>/factionbuy</code> is the only feature that is code rather than config. It reads the port's live state: your faction and rank through <code>FactionStateManager</code>, your claim count through <code>ClaimManager.getFactionClaimCount</code>, and the cap from the port's <code>ServerConfig</code> fields. Payment goes through a soft-dependency bridge to SDM Economy that is touched only when <code>sdmeconomy</code> is loaded, so a server without an economy mod runs fine. The claim uses the port's own self-syncing <code>ClaimManager.claimChunks</code>, so the map overlay updates like any other claim.</p>
+
+  <h2>Configuration</h2>
+
+  <h3><code>config/efwarborn-server.toml</code> (this repository)</h3>
+  <table>
+    <thead><tr><th>Key</th><th>Default</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td>chunkPrice</td><td><span class="def">500</span></td><td>Cost per chunk bought with <code>/factionbuy</code>, in the server currency (0 to 1,000,000,000).</td></tr>
+      <tr><td>currencyKey</td><td><span class="def">""</span></td><td>SDM Economy currency key to charge. Blank uses the buyer's first unlocked currency.</td></tr>
+      <tr><td>requireAtCap</td><td><span class="def">true</span></td><td>If true, <code>/factionbuy</code> only works once the faction is at its claim cap.</td></tr>
+    </tbody>
+  </table>
+
+  <h3><code>config/easy_factions-server.toml</code> (port, server-side)</h3>
+  <table>
+    <thead><tr><th>Key</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td>factionBaseClaimLimit</td><td>Base number of chunks a faction can claim.</td></tr>
+      <tr><td>factionAdditionalClaimLimitPerMember</td><td>Extra claimable chunks per faction member.</td></tr>
+      <tr><td>coreChunkAmount</td><td>Core (personal) chunks each player may own.</td></tr>
+      <tr><td>maxFactionSize / maxAllianceSize</td><td>Maximum members per faction; maximum factions per alliance.</td></tr>
+      <tr><td>chunkCost</td><td>Points to claim one chunk.</td></tr>
+      <tr><td>refundCostUnclaim</td><td>Refund points when a chunk is unclaimed or set as admin.</td></tr>
+      <tr><td>pointGenerationInterval / pointGenerationAmount</td><td>Seconds between point grants; points per interval, per online member.</td></tr>
+      <tr><td>pointsPerKill / pointsPerStolenChunk</td><td>Points from a kill; points for taking a chunk off another faction.</td></tr>
+      <tr><td>factionClaimDimensions / coreClaimDimensions</td><td>Dimensions where faction and core claims are allowed.</td></tr>
+      <tr><td>factionClaimRestrictions / coreClaimRestrictions / adminClaimRestrictions</td><td>Non-member restrictions inside each claim type.</td></tr>
+      <tr><td>coreClaimColor / adminClaimColor</td><td>Map colors for core and admin claims.</td></tr>
+      <tr><td>enableAbbreviation / allowAbbreviationChange</td><td>Allow setting and changing faction abbreviations.</td></tr>
+      <tr><td>faction/alliance AbbreviationMin/MaxLength</td><td>Length bounds for faction and alliance abbreviations.</td></tr>
+      <tr><td>forceFriendlyFire</td><td>Force friendly fire on, overriding per-faction settings.</td></tr>
+      <tr><td>maxChunksPerPacket</td><td>Chunks per claim-update packet; raise with mods such as XLPackets.</td></tr>
+    </tbody>
+  </table>
+  <p class="legend">Restriction values: BREAK_BLOCK, PLACE_BLOCK, RIGHT_CLICK_BLOCK, LEFT_CLICK_BLOCK, RIGHT_CLICK_ITEM, INTERACT_ENTITY, MOB_GRIEFING_DAMAGE, EXPLOSION_DAMAGE, PISTON_MOVE, USE_BUCKET, PLAYER_ATTACK.</p>
+  <div class="callout"><b>Recommended Warborn server settings.</b> <code>coreChunks = 9</code>; <code>factionBaseClaimLimit = 0</code> with <code>factionAdditionalClaimLimitPerMember = 100</code> (three members give a 300 cap); <code>factionClaimRestrictions = ["BREAK_BLOCK","PLACE_BLOCK"]</code> for build-only protection.</div>
+
+  <h3>Objective Control settings (port)</h3>
+  <table>
+    <thead><tr><th>Key</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td>controlPointInterval</td><td>Seconds between point awards to factions holding the core.</td></tr>
+      <tr><td>controlPointLifetime</td><td>Maximum age (seconds) of a control point before it expires.</td></tr>
+      <tr><td>lossPercentage</td><td>Fraction of points lost when a member dies in the kill zone.</td></tr>
+      <tr><td>conversionPercentage</td><td>Fraction of lost points transferred to the killer's faction.</td></tr>
+      <tr><td>maxPointLoss</td><td>Maximum raw points that can be lost in a single kill.</td></tr>
+      <tr><td>rewardsCheckInterval</td><td>Seconds between reward-generation checks.</td></tr>
+      <tr><td>disableRewardInfo</td><td>Disables the reward-listing command for non-operators.</td></tr>
+    </tbody>
+  </table>
+
+  <h3><code>config/easy_factions-client.toml</code> (port, client-side)</h3>
+  <table>
+    <thead><tr><th>Key</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td>chunkOverlayOpacity</td><td>Opacity of the color fill above claimed chunks on the map.</td></tr>
+      <tr><td>chunkBorderOpacity / chunkBorderWidth</td><td>Opacity and thickness of the stroke around claimed chunks.</td></tr>
+      <tr><td>claimMergeGridSize</td><td>Grid size (chunks) used to split massive claims. Lower (16) keeps large claims visible; higher (64) improves performance.</td></tr>
+      <tr><td>showFactionAbbreviation / showAllianceAbbreviation</td><td>Show the abbreviation instead of the name in the nameplate above player heads.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Compatibility</h2>
+  <ul>
+    <li><b>SDM Economy</b> (<code>sdmeconomy</code>): optional. Present, it powers <code>/factionbuy</code> paid claims. Absent, paid claims report as unavailable and nothing else is affected.</li>
+    <li><b>JourneyMap</b> (<code>journeymap</code>): optional client integration in the port for the claim map overlay.</li>
+  </ul>
+
+  <h2>Building</h2>
+  <div class="recipe">./gradlew build</div>
+  <p>Output jar in <code>build/libs/</code> (<code>efwarborn-neoforge-1.0.3.jar</code>). Requires JDK 21. The Easy Factions port jar and the SDM Economy jar in <code>libs/</code> are <code>compileOnly</code> local dependencies; they are not bundled by this build and not redistributed here. At release the built add-on classes are merged into the Easy Factions port jar to produce the single shipped file.</p>
+
+  <h2>License</h2>
+  <p><b>MPL-2.0</b>, see the LICENSE file. This add-on builds on the upstream Easy Factions mod by Jonathan Michael Preiss (MPL-2.0), ported to NeoForge 1.21.1 with permission, and keeps the same license. If you redistribute, preserve the upstream attribution.</p>
+
+  <p class="footer">Easy Factions - Unofficial Port • NeoForge 1.21.1 • modid easy_factions + efwarborn • add-on v1.0.3</p>
+
+</body>
+</html>
